@@ -1,0 +1,39 @@
+import { Elysia } from "elysia";
+import type { Database } from "../../shared/config/database";
+import type { IDateProvider } from "../../shared/application/dateProvider.port";
+import type { IIdGenerator } from "../../shared/application/idGenerator.port";
+import type { ITokenProvider } from "./application/ports/tokenProvider.port";
+import { DrizzleUserRepository } from "./infrastructure/persistence/drizzleUserRepository";
+import { BunPasswordHasher } from "./infrastructure/services/bunPasswordHasher";
+import { RegisterUser } from "./application/useCases/RegisterUser";
+import { LoginUser } from "./application/useCases/LoginUser";
+
+interface AuthDeps {
+  db: Database;
+  dateProvider: IDateProvider;
+  idGenerator: IIdGenerator;
+  tokenProvider: ITokenProvider;
+}
+
+export function createAuthModule(deps: AuthDeps) {
+  const userRepo = new DrizzleUserRepository(deps.db);
+  const passwordHasher = new BunPasswordHasher();
+
+  const registerUser = new RegisterUser(
+    userRepo,
+    passwordHasher,
+    deps.tokenProvider,
+    deps.idGenerator,
+    deps.dateProvider,
+  );
+
+  const loginUser = new LoginUser(
+    userRepo,
+    passwordHasher,
+    deps.tokenProvider,
+  );
+
+  return new Elysia({ name: "module/auth" })
+    .decorate("registerUser", registerUser)
+    .decorate("loginUser", loginUser);
+}

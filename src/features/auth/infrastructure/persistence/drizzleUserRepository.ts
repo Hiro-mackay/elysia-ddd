@@ -1,0 +1,28 @@
+import { eq } from "drizzle-orm";
+import type { Database } from "../../../../shared/config/database";
+import type { Email } from "../../domain/valueObjects/Email";
+import type { User } from "../../domain/entities/User";
+import type { IUserRepository } from "../../application/ports/userRepository.port";
+import { userTable } from "./userTable";
+import { toDomain, toPersistence } from "./userMapper";
+
+export class DrizzleUserRepository implements IUserRepository {
+  constructor(private readonly db: Database) {}
+
+  async findByEmail(email: Email): Promise<User | null> {
+    const rows = await this.db
+      .select()
+      .from(userTable)
+      .where(eq(userTable.email, email.value));
+
+    if (rows.length === 0) {
+      return null;
+    }
+
+    return toDomain(rows[0]);
+  }
+
+  async save(user: User): Promise<void> {
+    await this.db.insert(userTable).values(toPersistence(user));
+  }
+}
