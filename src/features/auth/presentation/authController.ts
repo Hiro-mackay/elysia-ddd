@@ -12,11 +12,11 @@ export const createAuthController = (module: AuthModule) =>
       "/signup",
       ({ body, registerUser }) =>
         registerUser.execute(AuthMappers.toRegisterInput(body)),
-      { body: RegisterRequestSchema }
+      { body: RegisterRequestSchema },
     )
     .post(
       "/login",
       ({ body, loginUser }) =>
         loginUser.execute(AuthMappers.toLoginInput(body)),
-      { body: LoginRequestSchema }
+      { body: LoginRequestSchema },
     );

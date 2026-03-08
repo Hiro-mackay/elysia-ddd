@@ -9,10 +9,10 @@ import { RegisterUser } from "./application/useCases/RegisterUser";
 import { LoginUser } from "./application/useCases/LoginUser";
 
 interface AuthDeps {
-  db: Database;
-  dateProvider: IDateProvider;
-  idGenerator: IIdGenerator;
-  tokenProvider: ITokenProvider;
+  readonly db: Database;
+  readonly dateProvider: IDateProvider;
+  readonly idGenerator: IIdGenerator;
+  readonly tokenProvider: ITokenProvider;
 }
 
 export function createAuthModule(deps: AuthDeps) {

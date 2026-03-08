@@ -5,16 +5,10 @@ import type {
   GetPostInput,
   ListPostsInput,
 } from "../../application/dto/postDto";
-
-interface CreatePostRequest {
-  readonly title: string;
-  readonly content: string;
-}
-
-interface UpdatePostRequest {
-  readonly title: string;
-  readonly content: string;
-}
+import type {
+  CreatePostRequest,
+  UpdatePostRequest,
+} from "../schemas/postSchemas";
 
 export class PostMappers {
   static toCreatePostInput(

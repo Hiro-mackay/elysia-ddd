@@ -1,8 +1,5 @@
 import type { AddCommentInput, ListCommentsInput, DeleteCommentInput } from "../../application/dto/commentDto";
-
-interface AddCommentRequest {
-  readonly body: string;
-}
+import type { AddCommentRequest } from "../schemas/commentSchemas";
 
 export class CommentMappers {
   static toAddCommentInput(body: AddCommentRequest, postId: string, authorId: string): AddCommentInput {

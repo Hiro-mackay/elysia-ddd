@@ -1,14 +1,5 @@
 import type { RegisterInput, LoginInput } from "../../application/dto/authDto";
-
-interface RegisterRequest {
-  readonly email: string;
-  readonly password: string;
-}
-
-interface LoginRequest {
-  readonly email: string;
-  readonly password: string;
-}
+import type { RegisterRequest, LoginRequest } from "../schemas/authSchemas";
 
 export class AuthMappers {
   static toRegisterInput(body: RegisterRequest): RegisterInput {
