@@ -13,19 +13,20 @@ export class Content {
   }
 
   static create(value: string): Result<Content, AppError> {
-    if (value.length < MIN_LENGTH) {
+    const trimmed = value.trim();
+    if (trimmed.length < MIN_LENGTH) {
       return err(AppError.validation("Content is required"));
     }
 
-    if (value.length > MAX_LENGTH) {
+    if (trimmed.length > MAX_LENGTH) {
       return err(
         AppError.validation(
-          `Content must be ${MAX_LENGTH} characters or less, got ${value.length}`,
+          `Content must be ${MAX_LENGTH} characters or less, got ${trimmed.length}`,
         ),
       );
     }
 
-    return ok(new Content(value));
+    return ok(new Content(trimmed));
   }
 
   static restore(value: string): Content {

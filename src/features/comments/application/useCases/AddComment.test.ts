@@ -70,7 +70,7 @@ describe("AddComment", () => {
 
     expect(savedComment).not.toBeNull();
     expect(savedComment!.id as string).toBe("generated-comment-id");
-    expect(savedComment!.body).toBe("Great post!");
+    expect(savedComment!.body.value).toBe("Great post!");
   });
 
   it("should return not found error when post does not exist", async () => {

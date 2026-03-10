@@ -3,6 +3,7 @@ import { ListComments } from "./ListComments";
 import type { ICommentRepository } from "../ports/commentRepository.port";
 import type { IPostExistenceChecker } from "../ports/postExistenceChecker.port";
 import { Comment } from "../../domain/entities/Comment";
+import { CommentBody } from "../../domain/valueObjects/CommentBody";
 import type { CommentId, PostId, UserId } from "../../domain/types";
 import { make } from "../../../../shared/kernel/brand";
 
@@ -35,7 +36,7 @@ describe("ListComments", () => {
       id: make<CommentId>("comment-1"),
       postId: make<PostId>("post-1"),
       authorId: make<UserId>("user-1"),
-      body: "A comment",
+      body: CommentBody.restore("A comment"),
       createdAt: new Date("2026-01-01T00:00:00Z"),
     });
     mocks.commentRepository.findByPostId = async () => [comment];

@@ -26,7 +26,7 @@ export class Email {
   }
 
   static restore(email: string): Email {
-    return new Email(email);
+    return new Email(email.trim().toLowerCase());
   }
 
   equals(other: Email): boolean {

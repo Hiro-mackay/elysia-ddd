@@ -3,6 +3,7 @@ import { LoginUser } from "./LoginUser";
 import type { IUserRepository } from "../ports/userRepository.port";
 import type { IPasswordHasher } from "../ports/passwordHasher.port";
 import type { ITokenProvider } from "../ports/tokenProvider.port";
+import type { ILogger } from "../../../../shared/application/logger.port";
 import { Email } from "../../domain/valueObjects/Email";
 import { HashedPassword } from "../../domain/valueObjects/HashedPassword";
 import { User } from "../../domain/entities/User";
@@ -32,7 +33,13 @@ function createMocks() {
     verify: async () => ({ userId: "user-123" }),
   };
 
-  return { userRepository, passwordHasher, tokenProvider, existingUser };
+  const logger: ILogger = {
+    info: () => {},
+    warn: () => {},
+    error: () => {},
+  };
+
+  return { userRepository, passwordHasher, tokenProvider, existingUser, logger };
 }
 
 describe("LoginUser", () => {
@@ -44,7 +51,8 @@ describe("LoginUser", () => {
     useCase = new LoginUser(
       mocks.userRepository,
       mocks.passwordHasher,
-      mocks.tokenProvider
+      mocks.tokenProvider,
+      mocks.logger,
     );
   });
 
@@ -66,7 +74,8 @@ describe("LoginUser", () => {
     useCase = new LoginUser(
       mocks.userRepository,
       mocks.passwordHasher,
-      mocks.tokenProvider
+      mocks.tokenProvider,
+      mocks.logger,
     );
 
     const result = await useCase.execute({
@@ -86,7 +95,8 @@ describe("LoginUser", () => {
     useCase = new LoginUser(
       mocks.userRepository,
       mocks.passwordHasher,
-      mocks.tokenProvider
+      mocks.tokenProvider,
+      mocks.logger,
     );
 
     const result = await useCase.execute({
@@ -101,7 +111,7 @@ describe("LoginUser", () => {
     }
   });
 
-  it("should return validation error when email format is invalid", async () => {
+  it("should return unauthorized error when email format is invalid", async () => {
     const result = await useCase.execute({
       email: "invalid",
       password: "Password1",
@@ -109,7 +119,8 @@ describe("LoginUser", () => {
 
     expect(result.isErr()).toBe(true);
     if (result.isErr()) {
-      expect(result.error.code).toBe("VALIDATION_ERROR");
+      expect(result.error.code).toBe("UNAUTHORIZED");
+      expect(result.error.message).toBe("Invalid email or password");
     }
   });
 

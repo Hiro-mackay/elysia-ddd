@@ -1,11 +1,7 @@
 import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
-
-const MIN_LENGTH = 8;
-const HAS_UPPERCASE = /[A-Z]/;
-const HAS_LOWERCASE = /[a-z]/;
-const HAS_DIGIT = /\d/;
+import { PASSWORD_RULES } from "../rules/passwordRules";
 
 export class PlainPassword {
   readonly value: string;
@@ -15,27 +11,35 @@ export class PlainPassword {
   }
 
   static create(value: string): Result<PlainPassword, AppError> {
-    if (value.length < MIN_LENGTH) {
+    if (value.length < PASSWORD_RULES.MIN_LENGTH) {
       return err(
         AppError.validation(
-          `Password must be at least ${MIN_LENGTH} characters`
+          `Password must be at least ${PASSWORD_RULES.MIN_LENGTH} characters`
         )
       );
     }
 
-    if (!HAS_UPPERCASE.test(value)) {
+    if (value.length > PASSWORD_RULES.MAX_LENGTH) {
+      return err(
+        AppError.validation(
+          `Password must be at most ${PASSWORD_RULES.MAX_LENGTH} characters`
+        )
+      );
+    }
+
+    if (!PASSWORD_RULES.HAS_UPPERCASE.test(value)) {
       return err(
         AppError.validation("Password must contain at least 1 uppercase letter")
       );
     }
 
-    if (!HAS_LOWERCASE.test(value)) {
+    if (!PASSWORD_RULES.HAS_LOWERCASE.test(value)) {
       return err(
         AppError.validation("Password must contain at least 1 lowercase letter")
       );
     }
 
-    if (!HAS_DIGIT.test(value)) {
+    if (!PASSWORD_RULES.HAS_DIGIT.test(value)) {
       return err(
         AppError.validation("Password must contain at least 1 digit")
       );

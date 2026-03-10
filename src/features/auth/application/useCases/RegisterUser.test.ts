@@ -5,6 +5,7 @@ import type { IPasswordHasher } from "../ports/passwordHasher.port";
 import type { ITokenProvider } from "../ports/tokenProvider.port";
 import type { IIdGenerator } from "../../../../shared/application/idGenerator.port";
 import type { IDateProvider } from "../../../../shared/application/dateProvider.port";
+import type { ILogger } from "../../../../shared/application/logger.port";
 import { Email } from "../../domain/valueObjects/Email";
 import { HashedPassword } from "../../domain/valueObjects/HashedPassword";
 import { User } from "../../domain/entities/User";
@@ -35,7 +36,13 @@ function createMocks() {
     now: () => new Date("2026-01-01T00:00:00Z"),
   };
 
-  return { userRepository, passwordHasher, tokenProvider, idGenerator, dateProvider };
+  const logger: ILogger = {
+    info: () => {},
+    warn: () => {},
+    error: () => {},
+  };
+
+  return { userRepository, passwordHasher, tokenProvider, idGenerator, dateProvider, logger };
 }
 
 describe("RegisterUser", () => {
@@ -49,7 +56,8 @@ describe("RegisterUser", () => {
       mocks.passwordHasher,
       mocks.tokenProvider,
       mocks.idGenerator,
-      mocks.dateProvider
+      mocks.dateProvider,
+      mocks.logger,
     );
   });
 
@@ -76,7 +84,8 @@ describe("RegisterUser", () => {
       mocks.passwordHasher,
       mocks.tokenProvider,
       mocks.idGenerator,
-      mocks.dateProvider
+      mocks.dateProvider,
+      mocks.logger,
     );
 
     await useCase.execute({
@@ -126,7 +135,8 @@ describe("RegisterUser", () => {
       mocks.passwordHasher,
       mocks.tokenProvider,
       mocks.idGenerator,
-      mocks.dateProvider
+      mocks.dateProvider,
+      mocks.logger,
     );
 
     const result = await useCase.execute({

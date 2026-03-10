@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, index } from "drizzle-orm/pg-core";
 import { userTable } from "../../../auth/infrastructure/persistence/userTable";
 import { postTable } from "../../../posts/infrastructure/persistence/postTable";
 
@@ -12,4 +12,7 @@ export const commentTable = pgTable("comments", {
     .references(() => userTable.id),
   body: text("body").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
-});
+}, (table) => [
+  index("comments_post_id_idx").on(table.postId),
+  index("comments_author_id_idx").on(table.authorId),
+]);

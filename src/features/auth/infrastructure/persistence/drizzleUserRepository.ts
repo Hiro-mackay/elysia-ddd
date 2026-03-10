@@ -5,6 +5,7 @@ import type { User } from "../../domain/entities/User";
 import type { IUserRepository } from "../../application/ports/userRepository.port";
 import { userTable } from "./userTable";
 import { toDomain, toPersistence } from "./userMapper";
+import { AppError } from "../../../../shared/kernel/appError";
 
 export class DrizzleUserRepository implements IUserRepository {
   constructor(private readonly db: Database) {}
@@ -23,6 +24,13 @@ export class DrizzleUserRepository implements IUserRepository {
   }
 
   async save(user: User): Promise<void> {
-    await this.db.insert(userTable).values(toPersistence(user));
+    try {
+      await this.db.insert(userTable).values(toPersistence(user));
+    } catch (error: unknown) {
+      if (error instanceof Error && error.message.includes("unique")) {
+        throw AppError.conflict("Email already registered");
+      }
+      throw error;
+    }
   }
 }

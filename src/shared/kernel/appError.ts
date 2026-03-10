@@ -1,6 +1,23 @@
+export type AppErrorCode =
+  | "VALIDATION_ERROR"
+  | "NOT_FOUND"
+  | "CONFLICT"
+  | "UNAUTHORIZED"
+  | "FORBIDDEN"
+  | "INTERNAL_ERROR";
+
+export const HTTP_STATUS: Record<AppErrorCode, number> = {
+  VALIDATION_ERROR: 400,
+  UNAUTHORIZED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  CONFLICT: 409,
+  INTERNAL_ERROR: 500,
+};
+
 export class AppError {
   constructor(
-    public readonly code: string,
+    public readonly code: AppErrorCode,
     public readonly message: string,
     public readonly details?: Record<string, unknown>,
   ) {}

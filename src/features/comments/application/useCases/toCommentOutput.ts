@@ -6,7 +6,7 @@ export function toCommentOutput(comment: Comment): CommentOutput {
     id: comment.id,
     postId: comment.postId,
     authorId: comment.authorId,
-    body: comment.body,
+    body: comment.body.value,
     createdAt: comment.createdAt.toISOString(),
   };
 }

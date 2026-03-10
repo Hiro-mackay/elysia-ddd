@@ -19,7 +19,7 @@ export class User {
     this.id = props.id;
     this.email = props.email;
     this.password = props.password;
-    this.createdAt = props.createdAt;
+    this.createdAt = new Date(props.createdAt);
   }
 
   static create(props: UserProps): User {

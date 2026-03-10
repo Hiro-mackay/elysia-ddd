@@ -1,6 +1,7 @@
 import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
+import { safeAsync } from "../../../../shared/kernel/safeAsync";
 import { make } from "../../../../shared/kernel/brand";
 import type { IDateProvider } from "../../../../shared/application/dateProvider.port";
 import type { IPostRepository } from "../ports/postRepository.port";
@@ -17,33 +18,35 @@ export class UpdatePost {
     private readonly dateProvider: IDateProvider,
   ) {}
 
-  async execute(
+  execute(
     input: UpdatePostInput,
   ): Promise<Result<PostOutput, AppError>> {
-    const post = await this.postRepository.findById(make<PostId>(input.postId));
+    return safeAsync(async () => {
+      const post = await this.postRepository.findById(make<PostId>(input.postId));
 
-    if (!post) {
-      return err(AppError.notFound("Post"));
-    }
+      if (!post) {
+        return err(AppError.notFound("Post"));
+      }
 
-    if (!post.isOwnedBy(make<UserId>(input.userId))) {
-      return err(AppError.forbidden("You can only update your own posts"));
-    }
+      if (!post.isOwnedBy(make<UserId>(input.userId))) {
+        return err(AppError.forbidden("You can only update your own posts"));
+      }
 
-    const titleResult = Title.create(input.title);
-    if (titleResult.isErr()) {
-      return err(titleResult.error);
-    }
+      const titleResult = Title.create(input.title);
+      if (titleResult.isErr()) {
+        return err(titleResult.error);
+      }
 
-    const contentResult = Content.create(input.content);
-    if (contentResult.isErr()) {
-      return err(contentResult.error);
-    }
+      const contentResult = Content.create(input.content);
+      if (contentResult.isErr()) {
+        return err(contentResult.error);
+      }
 
-    post.update(titleResult.value, contentResult.value, this.dateProvider.now());
+      post.update(titleResult.value, contentResult.value, this.dateProvider.now());
 
-    await this.postRepository.update(post);
+      await this.postRepository.update(post);
 
-    return ok(toPostOutput(post));
+      return ok(toPostOutput(post));
+    });
   }
 }

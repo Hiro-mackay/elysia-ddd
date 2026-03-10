@@ -1,6 +1,7 @@
 import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
+import { safeAsync } from "../../../../shared/kernel/safeAsync";
 import type { IPostRepository } from "../ports/postRepository.port";
 import type { ListPostsInput, PostListOutput } from "../dto/postDto";
 import { toPostOutput } from "./toPostOutput";
@@ -35,42 +36,44 @@ function encodeCursor(createdAt: Date, id: string): string {
 export class ListPosts {
   constructor(private readonly postRepository: IPostRepository) {}
 
-  async execute(
+  execute(
     input: ListPostsInput,
   ): Promise<Result<PostListOutput, AppError>> {
-    const limit = Math.min(input.limit ?? DEFAULT_LIMIT, MAX_LIMIT);
+    return safeAsync(async () => {
+      const limit = Math.min(input.limit ?? DEFAULT_LIMIT, MAX_LIMIT);
 
-    if (limit < 1) {
-      return err(AppError.validation("Limit must be at least 1"));
-    }
-
-    let cursor: { createdAt: Date; id: string } | undefined;
-
-    if (input.cursor) {
-      const decoded = decodeCursor(input.cursor);
-      if (!decoded) {
-        return err(AppError.validation("Invalid cursor format"));
+      if (limit < 1) {
+        return err(AppError.validation("Limit must be at least 1"));
       }
-      cursor = decoded;
-    }
 
-    const posts = await this.postRepository.findMany({
-      cursor,
-      limit: limit + 1,
-    });
+      let cursor: { createdAt: Date; id: string } | undefined;
 
-    const hasNext = posts.length > limit;
-    const resultPosts = hasNext ? posts.slice(0, limit) : posts;
+      if (input.cursor) {
+        const decoded = decodeCursor(input.cursor);
+        if (!decoded) {
+          return err(AppError.validation("Invalid cursor format"));
+        }
+        cursor = decoded;
+      }
 
-    let nextCursor: string | null = null;
-    if (hasNext) {
-      const lastPost = resultPosts[resultPosts.length - 1];
-      nextCursor = encodeCursor(lastPost.createdAt, lastPost.id);
-    }
+      const posts = await this.postRepository.findMany({
+        cursor,
+        limit: limit + 1,
+      });
 
-    return ok({
-      posts: resultPosts.map(toPostOutput),
-      nextCursor,
+      const hasNext = posts.length > limit;
+      const resultPosts = hasNext ? posts.slice(0, limit) : posts;
+
+      let nextCursor: string | null = null;
+      if (hasNext) {
+        const lastPost = resultPosts[resultPosts.length - 1];
+        nextCursor = encodeCursor(lastPost.createdAt, lastPost.id);
+      }
+
+      return ok({
+        posts: resultPosts.map(toPostOutput),
+        nextCursor,
+      });
     });
   }
 }

@@ -10,8 +10,10 @@ export const createAuthController = (module: AuthModule) =>
     .use(module)
     .post(
       "/signup",
-      ({ body, registerUser }) =>
-        registerUser.execute(AuthMappers.toRegisterInput(body)),
+      ({ body, registerUser, set }) => {
+        set.status = 201;
+        return registerUser.execute(AuthMappers.toRegisterInput(body));
+      },
       { body: RegisterRequestSchema },
     )
     .post(

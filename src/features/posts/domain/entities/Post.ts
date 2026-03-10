@@ -33,8 +33,8 @@ export class Post {
     this.authorId = props.authorId;
     this._title = props.title;
     this._content = props.content;
-    this.createdAt = props.createdAt;
-    this._updatedAt = props.updatedAt;
+    this.createdAt = new Date(props.createdAt);
+    this._updatedAt = new Date(props.updatedAt);
   }
 
   static create(props: CreateProps): Post {

@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, index } from "drizzle-orm/pg-core";
 import { userTable } from "../../../auth/infrastructure/persistence/userTable";
 
 export const postTable = pgTable("posts", {
@@ -10,4 +10,6 @@ export const postTable = pgTable("posts", {
   content: text("content").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull(),
-});
+}, (table) => [
+  index("posts_author_id_idx").on(table.authorId),
+]);

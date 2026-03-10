@@ -45,6 +45,6 @@ export class Err<T, E> {
 }
 
 export type Result<T, E> = Ok<T, E> | Err<T, E>;
-export const ok = <T, E = never>(value: T): Result<T, E> => new Ok(value);
-export const err = <T = never, E = unknown>(error: E): Result<T, E> =>
+export const ok = <T, E = never>(value: T): Ok<T, E> => new Ok(value);
+export const err = <T = never, E = unknown>(error: E): Err<T, E> =>
   new Err(error);

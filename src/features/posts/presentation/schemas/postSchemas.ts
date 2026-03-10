@@ -1,14 +1,14 @@
 import { t, type Static } from "elysia";
 
 export const CreatePostRequestSchema = t.Object({
-  title: t.String(),
-  content: t.String(),
+  title: t.String({ minLength: 1, maxLength: 100 }),
+  content: t.String({ minLength: 1, maxLength: 10000 }),
 });
 export type CreatePostRequest = Static<typeof CreatePostRequestSchema>;
 
 export const UpdatePostRequestSchema = t.Object({
-  title: t.String(),
-  content: t.String(),
+  title: t.String({ minLength: 1, maxLength: 100 }),
+  content: t.String({ minLength: 1, maxLength: 10000 }),
 });
 export type UpdatePostRequest = Static<typeof UpdatePostRequestSchema>;
 

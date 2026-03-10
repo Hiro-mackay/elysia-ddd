@@ -2,6 +2,7 @@ import { Elysia } from "elysia";
 import type { Database } from "../../shared/config/database";
 import type { IDateProvider } from "../../shared/application/dateProvider.port";
 import type { IIdGenerator } from "../../shared/application/idGenerator.port";
+import type { ILogger } from "../../shared/application/logger.port";
 import type { ITokenProvider } from "./application/ports/tokenProvider.port";
 import { DrizzleUserRepository } from "./infrastructure/persistence/drizzleUserRepository";
 import { BunPasswordHasher } from "./infrastructure/services/bunPasswordHasher";
@@ -13,6 +14,7 @@ interface AuthDeps {
   readonly dateProvider: IDateProvider;
   readonly idGenerator: IIdGenerator;
   readonly tokenProvider: ITokenProvider;
+  readonly logger: ILogger;
 }
 
 export function createAuthModule(deps: AuthDeps) {
@@ -25,12 +27,14 @@ export function createAuthModule(deps: AuthDeps) {
     deps.tokenProvider,
     deps.idGenerator,
     deps.dateProvider,
+    deps.logger,
   );
 
   const loginUser = new LoginUser(
     userRepo,
     passwordHasher,
     deps.tokenProvider,
+    deps.logger,
   );
 
   return new Elysia({ name: "module/auth" })

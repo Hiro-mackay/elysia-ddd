@@ -1,3 +1,5 @@
+const MIN_JWT_SECRET_LENGTH = 32;
+
 export interface AppConfig {
   readonly DATABASE_URL: string;
   readonly JWT_SECRET: string;
@@ -10,6 +12,12 @@ export function loadConfig(): AppConfig {
 
   const JWT_SECRET = process.env.JWT_SECRET;
   if (!JWT_SECRET) throw new Error("JWT_SECRET is required");
+
+  if (JWT_SECRET.length < MIN_JWT_SECRET_LENGTH) {
+    throw new Error(
+      `JWT_SECRET must be at least ${MIN_JWT_SECRET_LENGTH} characters`,
+    );
+  }
 
   const PORT = Number(process.env.PORT) || 3000;
 

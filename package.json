@@ -12,11 +12,11 @@
     "db:studio": "bunx drizzle-kit studio"
   },
   "dependencies": {
-    "@elysiajs/bearer": "^1.2.0",
-    "@elysiajs/jwt": "^1.2.0",
+    "@elysiajs/cors": "^1.4.1",
     "@paralleldrive/cuid2": "^2.2.2",
     "drizzle-orm": "^0.39.0",
     "elysia": "^1.2.0",
+    "jose": "^6.2.0",
     "postgres": "^3.4.5"
   },
   "devDependencies": {
