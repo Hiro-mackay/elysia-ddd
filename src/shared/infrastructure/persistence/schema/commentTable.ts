@@ -1,6 +1,6 @@
 import { pgTable, text, timestamp, index } from "drizzle-orm/pg-core";
-import { userTable } from "../../../auth/infrastructure/persistence/userTable";
-import { postTable } from "../../../posts/infrastructure/persistence/postTable";
+import { userTable } from "./userTable";
+import { postTable } from "./postTable";
 
 export const commentTable = pgTable("comments", {
   id: text("id").primaryKey(),

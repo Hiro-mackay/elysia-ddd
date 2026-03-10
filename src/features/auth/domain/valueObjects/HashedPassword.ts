@@ -5,11 +5,7 @@ export class HashedPassword {
     this.value = value;
   }
 
-  static create(hash: string): HashedPassword {
-    return new HashedPassword(hash);
-  }
-
-  static restore(hash: string): HashedPassword {
+  static fromHash(hash: string): HashedPassword {
     return new HashedPassword(hash);
   }
 }

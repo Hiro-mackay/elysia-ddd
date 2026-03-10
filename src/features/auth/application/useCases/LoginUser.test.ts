@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from "bun:test";
 import { LoginUser } from "./LoginUser";
 import type { IUserRepository } from "../ports/userRepository.port";
 import type { IPasswordHasher } from "../ports/passwordHasher.port";
-import type { ITokenProvider } from "../ports/tokenProvider.port";
+import type { ITokenProvider } from "../../../../shared/application/tokenProvider.port";
 import type { ILogger } from "../../../../shared/application/logger.port";
 import { Email } from "../../domain/valueObjects/Email";
 import { HashedPassword } from "../../domain/valueObjects/HashedPassword";
@@ -14,7 +14,7 @@ function createMocks() {
   const existingUser = User.create({
     id: make<UserId>("user-123"),
     email: Email.create("user@example.com").unwrap(),
-    password: HashedPassword.restore("hashed-password"),
+    password: HashedPassword.fromHash("hashed-password"),
     now: new Date("2026-01-01T00:00:00Z"),
   });
 
@@ -24,7 +24,7 @@ function createMocks() {
   };
 
   const passwordHasher: IPasswordHasher = {
-    hash: async () => HashedPassword.restore("hashed"),
+    hash: async () => HashedPassword.fromHash("hashed"),
     verify: async () => true,
   };
 

@@ -6,7 +6,7 @@ import type {
   IPostRepository,
   PostListQuery,
 } from "../../application/ports/postRepository.port";
-import { postTable } from "./postTable";
+import { postTable } from "../../../../shared/infrastructure/persistence/schema/postTable";
 import { toDomain, toPersistence } from "./postMapper";
 
 export class DrizzlePostRepository implements IPostRepository {
@@ -65,13 +65,4 @@ export class DrizzlePostRepository implements IPostRepository {
     return rows.map(toDomain);
   }
 
-  async exists(id: PostId): Promise<boolean> {
-    const rows = await this.db
-      .select({ id: postTable.id })
-      .from(postTable)
-      .where(eq(postTable.id, id))
-      .limit(1);
-
-    return rows.length > 0;
-  }
 }

@@ -5,7 +5,7 @@ import { HashedPassword } from "../../domain/valueObjects/HashedPassword";
 export class BunPasswordHasher implements IPasswordHasher {
   async hash(password: PlainPassword): Promise<HashedPassword> {
     const hash = await Bun.password.hash(password.value);
-    return HashedPassword.create(hash);
+    return HashedPassword.fromHash(hash);
   }
 
   async verify(

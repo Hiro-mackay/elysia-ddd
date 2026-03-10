@@ -1,5 +1,5 @@
 import { SignJWT, jwtVerify } from "jose";
-import type { ITokenProvider } from "../../application/ports/tokenProvider.port";
+import type { ITokenProvider } from "../../../../shared/application/tokenProvider.port";
 
 const TOKEN_EXPIRY = "24h";
 

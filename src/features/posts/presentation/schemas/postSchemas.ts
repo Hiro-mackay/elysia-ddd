@@ -2,16 +2,15 @@ import { t, type Static } from "elysia";
 import { TITLE_MIN_LENGTH, TITLE_MAX_LENGTH } from "../../domain/valueObjects/Title";
 import { CONTENT_MIN_LENGTH, CONTENT_MAX_LENGTH } from "../../domain/valueObjects/Content";
 
-export const CreatePostRequestSchema = t.Object({
+const PostBodySchema = t.Object({
   title: t.String({ minLength: TITLE_MIN_LENGTH, maxLength: TITLE_MAX_LENGTH }),
   content: t.String({ minLength: CONTENT_MIN_LENGTH, maxLength: CONTENT_MAX_LENGTH }),
 });
+
+export const CreatePostRequestSchema = PostBodySchema;
 export type CreatePostRequest = Static<typeof CreatePostRequestSchema>;
 
-export const UpdatePostRequestSchema = t.Object({
-  title: t.String({ minLength: TITLE_MIN_LENGTH, maxLength: TITLE_MAX_LENGTH }),
-  content: t.String({ minLength: CONTENT_MIN_LENGTH, maxLength: CONTENT_MAX_LENGTH }),
-});
+export const UpdatePostRequestSchema = PostBodySchema;
 export type UpdatePostRequest = Static<typeof UpdatePostRequestSchema>;
 
 export const PostIdParams = t.Object({

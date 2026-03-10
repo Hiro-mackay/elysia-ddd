@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { Database } from "../../../shared/config/database";
 import type { IPostExistenceChecker } from "../application/ports/postExistenceChecker.port";
-import { postTable } from "../../posts/infrastructure/persistence/postTable";
+import { postTable } from "../../../shared/infrastructure/persistence/schema/postTable";
 import type { PostId } from "../domain/types";
 
 export class DrizzlePostExistenceChecker implements IPostExistenceChecker {

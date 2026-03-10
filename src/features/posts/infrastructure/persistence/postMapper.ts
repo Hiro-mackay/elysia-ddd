@@ -1,5 +1,5 @@
 import type { InferSelectModel, InferInsertModel } from "drizzle-orm";
-import type { postTable } from "./postTable";
+import type { postTable } from "../../../../shared/infrastructure/persistence/schema/postTable";
 import type { PostId } from "../../domain/types";
 import type { UserId } from "../../../auth/domain/types";
 import { make } from "../../../../shared/kernel/brand";

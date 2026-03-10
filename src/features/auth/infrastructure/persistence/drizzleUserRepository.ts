@@ -3,7 +3,7 @@ import type { Database } from "../../../../shared/config/database";
 import type { Email } from "../../domain/valueObjects/Email";
 import type { User } from "../../domain/entities/User";
 import type { IUserRepository } from "../../application/ports/userRepository.port";
-import { userTable } from "./userTable";
+import { userTable } from "../../../../shared/infrastructure/persistence/schema/userTable";
 import { toDomain, toPersistence } from "./userMapper";
 import { AppError } from "../../../../shared/kernel/appError";
 

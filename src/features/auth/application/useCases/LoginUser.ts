@@ -5,8 +5,8 @@ import { safeAsync } from "../../../../shared/kernel/safeAsync";
 import type { ILogger } from "../../../../shared/application/logger.port";
 import type { IUserRepository } from "../ports/userRepository.port";
 import type { IPasswordHasher } from "../ports/passwordHasher.port";
-import type { ITokenProvider } from "../ports/tokenProvider.port";
-import type { LoginInput, AuthOutput } from "../dto/authDto";
+import type { ITokenProvider } from "../../../../shared/application/tokenProvider.port";
+import type { AuthCredentials, AuthOutput } from "../dto/authDto";
 import { Email } from "../../domain/valueObjects/Email";
 import { PlainPassword } from "../../domain/valueObjects/PlainPassword";
 
@@ -24,7 +24,7 @@ export class LoginUser {
     this.deps = deps;
   }
 
-  execute(input: LoginInput): Promise<Result<AuthOutput, AppError>> {
+  execute(input: AuthCredentials): Promise<Result<AuthOutput, AppError>> {
     return safeAsync(async () => {
       const emailResult = Email.create(input.email);
       if (emailResult.isErr()) {

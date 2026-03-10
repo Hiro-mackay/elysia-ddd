@@ -3,7 +3,7 @@ import type { Database } from "../../shared/config/database";
 import type { IDateProvider } from "../../shared/application/dateProvider.port";
 import type { IIdGenerator } from "../../shared/application/idGenerator.port";
 import type { ILogger } from "../../shared/application/logger.port";
-import type { ITokenProvider } from "./application/ports/tokenProvider.port";
+import type { ITokenProvider } from "../../shared/application/tokenProvider.port";
 import { DrizzleUserRepository } from "./infrastructure/persistence/drizzleUserRepository";
 import { BunPasswordHasher } from "./infrastructure/services/bunPasswordHasher";
 import { RegisterUser } from "./application/useCases/RegisterUser";

@@ -1,9 +1,4 @@
-export interface RegisterInput {
-  email: string;
-  password: string;
-}
-
-export interface LoginInput {
+export interface AuthCredentials {
   email: string;
   password: string;
 }

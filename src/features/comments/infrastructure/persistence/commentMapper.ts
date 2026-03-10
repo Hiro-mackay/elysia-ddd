@@ -1,5 +1,5 @@
 import type { InferSelectModel, InferInsertModel } from "drizzle-orm";
-import type { commentTable } from "./commentTable";
+import type { commentTable } from "../../../../shared/infrastructure/persistence/schema/commentTable";
 import type { CommentId, PostId, UserId } from "../../domain/types";
 import { make } from "../../../../shared/kernel/brand";
 import { Comment } from "../../domain/entities/Comment";

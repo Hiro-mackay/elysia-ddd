@@ -22,6 +22,16 @@ export class AppError {
     public readonly details?: Record<string, unknown>,
   ) {}
 
+  toResponse(): { error: { code: string; message: string; details?: Record<string, unknown> } } {
+    return {
+      error: {
+        code: this.code,
+        message: this.message,
+        ...(this.details && { details: this.details }),
+      },
+    };
+  }
+
   static validation(
     message: string,
     details?: Record<string, unknown>,

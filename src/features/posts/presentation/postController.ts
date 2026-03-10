@@ -7,7 +7,7 @@ import {
   PostIdParams,
   ListPostsQuery,
 } from "./schemas/postSchemas";
-import { PostMappers } from "./mappers/postMappers";
+import { toCreatePostInput, toUpdatePostInput, toDeletePostInput } from "./mappers/postMappers";
 
 type PostModule = ReturnType<typeof createPostModule>;
 
@@ -20,33 +20,31 @@ export const createPostController = (
     .get(
       "/",
       ({ query, listPosts }) =>
-        listPosts.execute(PostMappers.toListPostsInput(query)),
+        listPosts.execute({ cursor: query.cursor, limit: query.limit }),
       { query: ListPostsQuery },
     )
     .get(
       "/:id",
       ({ params, getPost }) =>
-        getPost.execute(PostMappers.toGetPostInput(params.id)),
+        getPost.execute({ postId: params.id }),
       { params: PostIdParams },
     )
     .use(authGuard)
     .post(
       "/",
       ({ body, userId, createPost }) =>
-        createPost.execute(PostMappers.toCreatePostInput(body, userId)),
+        createPost.execute(toCreatePostInput(body, userId)),
       { body: CreatePostRequestSchema },
     )
     .put(
       "/:id",
       ({ params, body, userId, updatePost }) =>
-        updatePost.execute(
-          PostMappers.toUpdatePostInput(body, params.id, userId),
-        ),
+        updatePost.execute(toUpdatePostInput(body, params.id, userId)),
       { params: PostIdParams, body: UpdatePostRequestSchema },
     )
     .delete(
       "/:id",
       ({ params, userId, deletePost }) =>
-        deletePost.execute(PostMappers.toDeletePostInput(params.id, userId)),
+        deletePost.execute(toDeletePostInput(params.id, userId)),
       { params: PostIdParams },
     );

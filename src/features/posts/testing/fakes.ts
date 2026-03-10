@@ -68,10 +68,6 @@ export class FakePostRepository implements IPostRepository {
     return filtered.slice(0, query.limit);
   }
 
-  async exists(id: PostId): Promise<boolean> {
-    return this.posts.has(id);
-  }
-
   getAll(): Post[] {
     return Array.from(this.posts.values());
   }

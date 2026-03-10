@@ -3,7 +3,7 @@ import { createDatabase } from "./shared/config/database";
 import { Cuid2IdGenerator } from "./shared/infrastructure/cuid2IdGenerator";
 import { RealDateProvider } from "./shared/infrastructure/realDateProvider";
 import { ConsoleLogger } from "./shared/infrastructure/consoleLogger";
-import { createApp } from "./bootstrap";
+import { createApp } from "./bootstrap/app";
 
 const logger = new ConsoleLogger();
 const config = loadConfig();

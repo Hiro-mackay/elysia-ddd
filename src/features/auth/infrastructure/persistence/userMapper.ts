@@ -1,5 +1,5 @@
 import type { InferSelectModel, InferInsertModel } from "drizzle-orm";
-import type { userTable } from "./userTable";
+import type { userTable } from "../../../../shared/infrastructure/persistence/schema/userTable";
 import type { UserId } from "../../domain/types";
 import { make } from "../../../../shared/kernel/brand";
 import { User } from "../../domain/entities/User";
@@ -11,7 +11,7 @@ type UserInsertRow = InferInsertModel<typeof userTable>;
 
 export function toDomain(row: UserRow): User {
   const email = Email.restore(row.email);
-  const password = HashedPassword.restore(row.password);
+  const password = HashedPassword.fromHash(row.password);
 
   return User.restore({
     id: make<UserId>(row.id),

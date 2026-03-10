@@ -6,7 +6,7 @@ import {
   CommentPostParams,
   CommentIdParams,
 } from "./schemas/commentSchemas";
-import { CommentMappers } from "./mappers/commentMappers";
+import { toAddCommentInput, toDeleteCommentInput } from "./mappers/commentMappers";
 
 type CommentModule = ReturnType<typeof createCommentModule>;
 
@@ -19,25 +19,19 @@ export const createCommentController = (
     .get(
       "/posts/:postId/comments",
       ({ params, listComments }) =>
-        listComments.execute(
-          CommentMappers.toListCommentsInput(params.postId),
-        ),
+        listComments.execute({ postId: params.postId }),
       { params: CommentPostParams },
     )
     .use(authGuard)
     .post(
       "/posts/:postId/comments",
       ({ params, body, userId, addComment }) =>
-        addComment.execute(
-          CommentMappers.toAddCommentInput(body, params.postId, userId),
-        ),
+        addComment.execute(toAddCommentInput(body, params.postId, userId)),
       { params: CommentPostParams, body: AddCommentRequestSchema },
     )
     .delete(
       "/posts/:postId/comments/:commentId",
       ({ params, userId, deleteComment }) =>
-        deleteComment.execute(
-          CommentMappers.toDeleteCommentInput(params.commentId, userId),
-        ),
+        deleteComment.execute(toDeleteCommentInput(params.commentId, userId)),
       { params: CommentIdParams },
     );

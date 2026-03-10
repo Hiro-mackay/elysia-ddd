@@ -12,5 +12,4 @@ export interface IPostRepository {
   update(post: Post): Promise<void>;
   delete(id: PostId): Promise<void>;
   findMany(query: PostListQuery): Promise<Post[]>;
-  exists(id: PostId): Promise<boolean>;
 }

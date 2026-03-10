@@ -1,5 +1,5 @@
 import { Elysia } from "elysia";
-import type { ITokenProvider } from "../../features/auth/application/ports/tokenProvider.port";
+import type { ITokenProvider } from "../application/tokenProvider.port";
 import type { ILogger } from "../application/logger.port";
 import { AppError } from "../kernel/appError";
 

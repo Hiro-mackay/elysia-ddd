@@ -7,8 +7,8 @@ import type { IDateProvider } from "../../../../shared/application/dateProvider.
 import type { ILogger } from "../../../../shared/application/logger.port";
 import type { IUserRepository } from "../ports/userRepository.port";
 import type { IPasswordHasher } from "../ports/passwordHasher.port";
-import type { ITokenProvider } from "../ports/tokenProvider.port";
-import type { RegisterInput, AuthOutput } from "../dto/authDto";
+import type { ITokenProvider } from "../../../../shared/application/tokenProvider.port";
+import type { AuthCredentials, AuthOutput } from "../dto/authDto";
 import type { UserId } from "../../domain/types";
 import { make } from "../../../../shared/kernel/brand";
 import { Email } from "../../domain/valueObjects/Email";
@@ -31,7 +31,7 @@ export class RegisterUser {
     this.deps = deps;
   }
 
-  execute(input: RegisterInput): Promise<Result<AuthOutput, AppError>> {
+  execute(input: AuthCredentials): Promise<Result<AuthOutput, AppError>> {
     return safeAsync(async () => {
       const emailResult = Email.create(input.email);
       if (emailResult.isErr()) return err(emailResult.error);

@@ -19,23 +19,12 @@ export function createResultPlugin(logger: ILogger) {
             error: String(response.error),
           });
           set.status = 500;
-          return Response.json({
-            error: {
-              code: "INTERNAL_ERROR",
-              message: "Internal server error",
-            },
-          });
+          return Response.json(AppError.internal().toResponse());
         }
 
         const appError = response.error;
         set.status = HTTP_STATUS[appError.code];
-        return Response.json({
-          error: {
-            code: appError.code,
-            message: appError.message,
-            ...(appError.details && { details: appError.details }),
-          },
-        });
+        return Response.json(appError.toResponse());
       }
     },
   );

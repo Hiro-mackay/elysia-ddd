@@ -3,7 +3,7 @@ import type { Database } from "../../../../shared/config/database";
 import type { Comment } from "../../domain/entities/Comment";
 import type { CommentId, PostId } from "../../domain/types";
 import type { ICommentRepository } from "../../application/ports/commentRepository.port";
-import { commentTable } from "./commentTable";
+import { commentTable } from "../../../../shared/infrastructure/persistence/schema/commentTable";
 import { toDomain, toPersistence } from "./commentMapper";
 
 export class DrizzleCommentRepository implements ICommentRepository {

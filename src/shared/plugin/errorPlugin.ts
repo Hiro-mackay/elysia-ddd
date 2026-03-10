@@ -6,13 +6,7 @@ export function createErrorPlugin(logger: ILogger) {
   return new Elysia({ name: "plugin/error" }).onError(({ error, set }) => {
     if (error instanceof AppError) {
       set.status = HTTP_STATUS[error.code];
-      return {
-        error: {
-          code: error.code,
-          message: error.message,
-          ...(error.details && { details: error.details }),
-        },
-      };
+      return error.toResponse();
     }
 
     logger.error("Unhandled exception", {
@@ -20,8 +14,6 @@ export function createErrorPlugin(logger: ILogger) {
     });
 
     set.status = 500;
-    return {
-      error: { code: "INTERNAL_ERROR", message: "Internal server error" },
-    };
+    return AppError.internal().toResponse();
   });
 }

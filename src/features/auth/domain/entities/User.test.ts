@@ -9,14 +9,14 @@ describe("User", () => {
   const createProps = {
     id: make<UserId>("user-123"),
     email: Email.create("user@example.com").unwrap(),
-    password: HashedPassword.restore("hashed-password"),
+    password: HashedPassword.fromHash("hashed-password"),
     now: new Date("2026-01-01T00:00:00Z"),
   };
 
   const restoreProps = {
     id: make<UserId>("user-123"),
     email: Email.create("user@example.com").unwrap(),
-    password: HashedPassword.restore("hashed-password"),
+    password: HashedPassword.fromHash("hashed-password"),
     createdAt: new Date("2026-01-01T00:00:00Z"),
   };
 
