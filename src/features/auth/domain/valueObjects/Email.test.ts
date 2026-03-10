@@ -27,7 +27,7 @@ describe("Email", () => {
     const result = Email.create("");
 
     expect(result.isErr()).toBe(true);
-    expect(result.unwrap).toThrow();
+    expect(() => result.unwrap()).toThrow();
     if (result.isErr()) {
       expect(result.error.code).toBe("VALIDATION_ERROR");
       expect(result.error.message).toBe("Email is required");

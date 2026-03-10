@@ -10,13 +10,19 @@ import type { LoginInput, AuthOutput } from "../dto/authDto";
 import { Email } from "../../domain/valueObjects/Email";
 import { PlainPassword } from "../../domain/valueObjects/PlainPassword";
 
+interface Dependencies {
+  readonly userRepository: IUserRepository;
+  readonly passwordHasher: IPasswordHasher;
+  readonly tokenProvider: ITokenProvider;
+  readonly logger: ILogger;
+}
+
 export class LoginUser {
-  constructor(
-    private readonly userRepository: IUserRepository,
-    private readonly passwordHasher: IPasswordHasher,
-    private readonly tokenProvider: ITokenProvider,
-    private readonly logger: ILogger,
-  ) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(input: LoginInput): Promise<Result<AuthOutput, AppError>> {
     return safeAsync(async () => {
@@ -32,22 +38,22 @@ export class LoginUser {
       }
       const plainPassword = passwordResult.value;
 
-      const user = await this.userRepository.findByEmail(email);
+      const user = await this.deps.userRepository.findByEmail(email);
       if (user === null) {
-        this.logger.warn("Login failed: user not found", { email: input.email });
+        this.deps.logger.warn("Login failed: user not found", { email: input.email });
         return err(AppError.unauthorized("Invalid email or password"));
       }
 
-      const isValid = await this.passwordHasher.verify(
+      const isValid = await this.deps.passwordHasher.verify(
         plainPassword,
         user.password,
       );
       if (!isValid) {
-        this.logger.warn("Login failed: invalid password", { email: input.email });
+        this.deps.logger.warn("Login failed: invalid password", { email: input.email });
         return err(AppError.unauthorized("Invalid email or password"));
       }
 
-      const accessToken = await this.tokenProvider.sign({ userId: user.id });
+      const accessToken = await this.deps.tokenProvider.sign({ userId: user.id });
       return ok({ accessToken, userId: user.id });
     });
   }

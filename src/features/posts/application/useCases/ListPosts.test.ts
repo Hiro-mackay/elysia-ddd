@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from "bun:test";
-import { ListPosts } from "../ListPosts";
-import { FakePostRepository } from "./fakes";
-import { Post } from "../../../domain/entities/Post";
-import { Title } from "../../../domain/valueObjects/Title";
-import { Content } from "../../../domain/valueObjects/Content";
-import type { PostId } from "../../../domain/types";
-import type { UserId } from "../../../../auth/domain/types";
-import { make } from "../../../../../shared/kernel/brand";
+import { ListPosts } from "./ListPosts";
+import { FakePostRepository } from "../../testing/fakes";
+import { Post } from "../../domain/entities/Post";
+import { Title } from "../../domain/valueObjects/Title";
+import { Content } from "../../domain/valueObjects/Content";
+import type { PostId } from "../../domain/types";
+import type { UserId } from "../../../auth/domain/types";
+import { make } from "../../../../shared/kernel/brand";
 
 function makePost(id: string, createdAt: Date): Post {
   return Post.create({
@@ -24,7 +24,7 @@ describe("ListPosts", () => {
 
   beforeEach(() => {
     repository = new FakePostRepository();
-    useCase = new ListPosts(repository);
+    useCase = new ListPosts({ postRepository: repository });
   });
 
   it("should return posts with default limit when no parameters given", async () => {

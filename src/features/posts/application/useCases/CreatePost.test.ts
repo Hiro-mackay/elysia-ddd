@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "bun:test";
-import { CreatePost } from "../CreatePost";
-import { FakePostRepository, FakeIdGenerator, FakeDateProvider } from "./fakes";
+import { CreatePost } from "./CreatePost";
+import { FakePostRepository, FakeIdGenerator, FakeDateProvider } from "../../testing/fakes";
 
 describe("CreatePost", () => {
   let repository: FakePostRepository;
@@ -12,7 +12,7 @@ describe("CreatePost", () => {
     repository = new FakePostRepository();
     idGenerator = new FakeIdGenerator();
     dateProvider = new FakeDateProvider();
-    useCase = new CreatePost(repository, idGenerator, dateProvider);
+    useCase = new CreatePost({ postRepository: repository, idGenerator, dateProvider });
   });
 
   it("should create and return a post when input is valid", async () => {

@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from "bun:test";
-import { DeletePost } from "../DeletePost";
-import { FakePostRepository } from "./fakes";
-import { Post } from "../../../domain/entities/Post";
-import { Title } from "../../../domain/valueObjects/Title";
-import { Content } from "../../../domain/valueObjects/Content";
-import type { PostId } from "../../../domain/types";
-import type { UserId } from "../../../../auth/domain/types";
-import { make } from "../../../../../shared/kernel/brand";
+import { DeletePost } from "./DeletePost";
+import { FakePostRepository } from "../../testing/fakes";
+import { Post } from "../../domain/entities/Post";
+import { Title } from "../../domain/valueObjects/Title";
+import { Content } from "../../domain/valueObjects/Content";
+import type { PostId } from "../../domain/types";
+import type { UserId } from "../../../auth/domain/types";
+import { make } from "../../../../shared/kernel/brand";
 
 function makePost(): Post {
   return Post.create({
@@ -24,7 +24,7 @@ describe("DeletePost", () => {
 
   beforeEach(() => {
     repository = new FakePostRepository();
-    useCase = new DeletePost(repository);
+    useCase = new DeletePost({ postRepository: repository });
   });
 
   it("should delete post and return null when user is the owner", async () => {

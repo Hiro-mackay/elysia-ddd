@@ -2,8 +2,8 @@ import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
 
-const MIN_LENGTH = 1;
-const MAX_LENGTH = 2000;
+export const COMMENT_BODY_MIN_LENGTH = 1;
+export const COMMENT_BODY_MAX_LENGTH = 2000;
 
 export class CommentBody {
   readonly value: string;
@@ -15,14 +15,14 @@ export class CommentBody {
   static create(value: string): Result<CommentBody, AppError> {
     const trimmed = value.trim();
 
-    if (trimmed.length < MIN_LENGTH) {
+    if (trimmed.length < COMMENT_BODY_MIN_LENGTH) {
       return err(AppError.validation("Comment body is required"));
     }
 
-    if (trimmed.length > MAX_LENGTH) {
+    if (trimmed.length > COMMENT_BODY_MAX_LENGTH) {
       return err(
         AppError.validation(
-          `Comment body must be ${MAX_LENGTH} characters or less, got ${trimmed.length}`,
+          `Comment body must be ${COMMENT_BODY_MAX_LENGTH} characters or less, got ${trimmed.length}`,
         ),
       );
     }

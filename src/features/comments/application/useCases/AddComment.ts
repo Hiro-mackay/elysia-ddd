@@ -46,7 +46,7 @@ export class AddComment {
         postId,
         authorId: make<UserId>(input.authorId),
         body: bodyResult.value,
-        createdAt: this.deps.dateProvider.now(),
+        now: this.deps.dateProvider.now(),
       });
 
       await this.deps.commentRepository.save(comment);

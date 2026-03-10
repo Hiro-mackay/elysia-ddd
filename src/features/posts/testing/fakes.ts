@@ -1,11 +1,11 @@
-import type { IIdGenerator } from "../../../../../shared/application/idGenerator.port";
-import type { IDateProvider } from "../../../../../shared/application/dateProvider.port";
+import type { IIdGenerator } from "../../../shared/application/idGenerator.port";
+import type { IDateProvider } from "../../../shared/application/dateProvider.port";
 import type {
   IPostRepository,
   PostListQuery,
-} from "../../ports/postRepository.port";
-import type { Post } from "../../../domain/entities/Post";
-import type { PostId } from "../../../domain/types";
+} from "../application/ports/postRepository.port";
+import type { Post } from "../domain/entities/Post";
+import type { PostId } from "../domain/types";
 
 export class FakeIdGenerator implements IIdGenerator {
   private _nextId = "generated-id";

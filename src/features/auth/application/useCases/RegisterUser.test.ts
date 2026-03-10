@@ -51,14 +51,7 @@ describe("RegisterUser", () => {
 
   beforeEach(() => {
     mocks = createMocks();
-    useCase = new RegisterUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.idGenerator,
-      mocks.dateProvider,
-      mocks.logger,
-    );
+    useCase = new RegisterUser(mocks);
   });
 
   it("should register and return auth output when input is valid", async () => {
@@ -79,14 +72,7 @@ describe("RegisterUser", () => {
     mocks.userRepository.save = async (user) => {
       savedUser = user;
     };
-    useCase = new RegisterUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.idGenerator,
-      mocks.dateProvider,
-      mocks.logger,
-    );
+    useCase = new RegisterUser(mocks);
 
     await useCase.execute({
       email: "user@example.com",
@@ -127,17 +113,10 @@ describe("RegisterUser", () => {
       id: make<UserId>("existing-id"),
       email: Email.create("user@example.com").unwrap(),
       password: HashedPassword.restore("hash"),
-      createdAt: new Date(),
+      now: new Date(),
     });
     mocks.userRepository.findByEmail = async () => existingUser;
-    useCase = new RegisterUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.idGenerator,
-      mocks.dateProvider,
-      mocks.logger,
-    );
+    useCase = new RegisterUser(mocks);
 
     const result = await useCase.execute({
       email: "user@example.com",

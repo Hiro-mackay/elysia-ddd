@@ -15,7 +15,7 @@ function createMocks() {
     id: make<UserId>("user-123"),
     email: Email.create("user@example.com").unwrap(),
     password: HashedPassword.restore("hashed-password"),
-    createdAt: new Date("2026-01-01T00:00:00Z"),
+    now: new Date("2026-01-01T00:00:00Z"),
   });
 
   const userRepository: IUserRepository = {
@@ -48,12 +48,7 @@ describe("LoginUser", () => {
 
   beforeEach(() => {
     mocks = createMocks();
-    useCase = new LoginUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.logger,
-    );
+    useCase = new LoginUser(mocks);
   });
 
   it("should return auth output when credentials are valid", async () => {
@@ -71,12 +66,7 @@ describe("LoginUser", () => {
 
   it("should return unauthorized error when email is not found", async () => {
     mocks.userRepository.findByEmail = async () => null;
-    useCase = new LoginUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.logger,
-    );
+    useCase = new LoginUser(mocks);
 
     const result = await useCase.execute({
       email: "unknown@example.com",
@@ -92,12 +82,7 @@ describe("LoginUser", () => {
 
   it("should return unauthorized error when password is incorrect", async () => {
     mocks.passwordHasher.verify = async () => false;
-    useCase = new LoginUser(
-      mocks.userRepository,
-      mocks.passwordHasher,
-      mocks.tokenProvider,
-      mocks.logger,
-    );
+    useCase = new LoginUser(mocks);
 
     const result = await useCase.execute({
       email: "user@example.com",

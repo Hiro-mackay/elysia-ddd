@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from "bun:test";
-import { UpdatePost } from "../UpdatePost";
-import { FakePostRepository, FakeDateProvider } from "./fakes";
-import { Post } from "../../../domain/entities/Post";
-import { Title } from "../../../domain/valueObjects/Title";
-import { Content } from "../../../domain/valueObjects/Content";
-import type { PostId } from "../../../domain/types";
-import type { UserId } from "../../../../auth/domain/types";
-import { make } from "../../../../../shared/kernel/brand";
+import { UpdatePost } from "./UpdatePost";
+import { FakePostRepository, FakeDateProvider } from "../../testing/fakes";
+import { Post } from "../../domain/entities/Post";
+import { Title } from "../../domain/valueObjects/Title";
+import { Content } from "../../domain/valueObjects/Content";
+import type { PostId } from "../../domain/types";
+import type { UserId } from "../../../auth/domain/types";
+import { make } from "../../../../shared/kernel/brand";
 
 function makePost(): Post {
   return Post.create({
@@ -26,7 +26,7 @@ describe("UpdatePost", () => {
   beforeEach(() => {
     repository = new FakePostRepository();
     dateProvider = new FakeDateProvider();
-    useCase = new UpdatePost(repository, dateProvider);
+    useCase = new UpdatePost({ postRepository: repository, dateProvider });
   });
 
   it("should update and return post when user is the owner", async () => {

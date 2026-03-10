@@ -1,12 +1,12 @@
 import { describe, it, expect, beforeEach } from "bun:test";
-import { GetPost } from "../GetPost";
-import { FakePostRepository } from "./fakes";
-import { Post } from "../../../domain/entities/Post";
-import { Title } from "../../../domain/valueObjects/Title";
-import { Content } from "../../../domain/valueObjects/Content";
-import type { PostId } from "../../../domain/types";
-import type { UserId } from "../../../../auth/domain/types";
-import { make } from "../../../../../shared/kernel/brand";
+import { GetPost } from "./GetPost";
+import { FakePostRepository } from "../../testing/fakes";
+import { Post } from "../../domain/entities/Post";
+import { Title } from "../../domain/valueObjects/Title";
+import { Content } from "../../domain/valueObjects/Content";
+import type { PostId } from "../../domain/types";
+import type { UserId } from "../../../auth/domain/types";
+import { make } from "../../../../shared/kernel/brand";
 
 describe("GetPost", () => {
   let repository: FakePostRepository;
@@ -14,7 +14,7 @@ describe("GetPost", () => {
 
   beforeEach(() => {
     repository = new FakePostRepository();
-    useCase = new GetPost(repository);
+    useCase = new GetPost({ postRepository: repository });
   });
 
   it("should return post output when post exists", async () => {

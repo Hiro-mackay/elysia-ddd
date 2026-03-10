@@ -1,7 +1,8 @@
 import { t, type Static } from "elysia";
+import { COMMENT_BODY_MIN_LENGTH, COMMENT_BODY_MAX_LENGTH } from "../../domain/valueObjects/CommentBody";
 
 export const AddCommentRequestSchema = t.Object({
-  body: t.String({ minLength: 1, maxLength: 2000 }),
+  body: t.String({ minLength: COMMENT_BODY_MIN_LENGTH, maxLength: COMMENT_BODY_MAX_LENGTH }),
 });
 export type AddCommentRequest = Static<typeof AddCommentRequestSchema>;
 

@@ -33,8 +33,16 @@ function encodeCursor(createdAt: Date, id: string): string {
   return btoa(createdAt.toISOString() + ":" + id);
 }
 
+interface Dependencies {
+  readonly postRepository: IPostRepository;
+}
+
 export class ListPosts {
-  constructor(private readonly postRepository: IPostRepository) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(
     input: ListPostsInput,
@@ -56,7 +64,7 @@ export class ListPosts {
         cursor = decoded;
       }
 
-      const posts = await this.postRepository.findMany({
+      const posts = await this.deps.postRepository.findMany({
         cursor,
         limit: limit + 1,
       });

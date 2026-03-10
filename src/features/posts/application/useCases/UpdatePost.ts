@@ -12,17 +12,23 @@ import { Title } from "../../domain/valueObjects/Title";
 import { Content } from "../../domain/valueObjects/Content";
 import { toPostOutput } from "./toPostOutput";
 
+interface Dependencies {
+  readonly postRepository: IPostRepository;
+  readonly dateProvider: IDateProvider;
+}
+
 export class UpdatePost {
-  constructor(
-    private readonly postRepository: IPostRepository,
-    private readonly dateProvider: IDateProvider,
-  ) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(
     input: UpdatePostInput,
   ): Promise<Result<PostOutput, AppError>> {
     return safeAsync(async () => {
-      const post = await this.postRepository.findById(make<PostId>(input.postId));
+      const post = await this.deps.postRepository.findById(make<PostId>(input.postId));
 
       if (!post) {
         return err(AppError.notFound("Post"));
@@ -42,9 +48,9 @@ export class UpdatePost {
         return err(contentResult.error);
       }
 
-      post.update(titleResult.value, contentResult.value, this.dateProvider.now());
+      post.update(titleResult.value, contentResult.value, this.deps.dateProvider.now());
 
-      await this.postRepository.update(post);
+      await this.deps.postRepository.update(post);
 
       return ok(toPostOutput(post));
     });

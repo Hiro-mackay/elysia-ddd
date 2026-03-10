@@ -15,15 +15,21 @@ import { Email } from "../../domain/valueObjects/Email";
 import { PlainPassword } from "../../domain/valueObjects/PlainPassword";
 import { User } from "../../domain/entities/User";
 
+interface Dependencies {
+  readonly userRepository: IUserRepository;
+  readonly passwordHasher: IPasswordHasher;
+  readonly tokenProvider: ITokenProvider;
+  readonly idGenerator: IIdGenerator;
+  readonly dateProvider: IDateProvider;
+  readonly logger: ILogger;
+}
+
 export class RegisterUser {
-  constructor(
-    private readonly userRepository: IUserRepository,
-    private readonly passwordHasher: IPasswordHasher,
-    private readonly tokenProvider: ITokenProvider,
-    private readonly idGenerator: IIdGenerator,
-    private readonly dateProvider: IDateProvider,
-    private readonly logger: ILogger,
-  ) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(input: RegisterInput): Promise<Result<AuthOutput, AppError>> {
     return safeAsync(async () => {
@@ -35,26 +41,26 @@ export class RegisterUser {
       if (passwordResult.isErr()) return err(passwordResult.error);
       const plainPassword = passwordResult.value;
 
-      const existingUser = await this.userRepository.findByEmail(email);
+      const existingUser = await this.deps.userRepository.findByEmail(email);
       if (existingUser !== null) {
         return err(AppError.conflict("Email already registered"));
       }
 
-      const hashedPassword = await this.passwordHasher.hash(plainPassword);
-      const userId = make<UserId>(this.idGenerator.generate());
-      const now = this.dateProvider.now();
+      const hashedPassword = await this.deps.passwordHasher.hash(plainPassword);
+      const userId = make<UserId>(this.deps.idGenerator.generate());
+      const now = this.deps.dateProvider.now();
 
       const user = User.create({
         id: userId,
         email,
         password: hashedPassword,
-        createdAt: now,
+        now,
       });
 
-      await this.userRepository.save(user);
-      const accessToken = await this.tokenProvider.sign({ userId });
+      await this.deps.userRepository.save(user);
+      const accessToken = await this.deps.tokenProvider.sign({ userId });
 
-      this.logger.info("User registered", { userId });
+      this.deps.logger.info("User registered", { userId });
 
       return ok({ accessToken, userId });
     });

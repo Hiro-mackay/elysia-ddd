@@ -11,22 +11,26 @@ export class Email {
     this.value = value;
   }
 
-  static create(value: string): Result<Email, AppError> {
-    const trimmed = value.trim().toLowerCase();
+  private static normalize(value: string): string {
+    return value.trim().toLowerCase();
+  }
 
-    if (trimmed.length === 0) {
+  static create(value: string): Result<Email, AppError> {
+    const normalized = Email.normalize(value);
+
+    if (normalized.length === 0) {
       return err(AppError.validation("Email is required"));
     }
 
-    if (!EMAIL_REGEX.test(trimmed)) {
+    if (!EMAIL_REGEX.test(normalized)) {
       return err(AppError.validation("Invalid email format"));
     }
 
-    return ok(new Email(trimmed));
+    return ok(new Email(normalized));
   }
 
   static restore(email: string): Email {
-    return new Email(email.trim().toLowerCase());
+    return new Email(Email.normalize(email));
   }
 
   equals(other: Email): boolean {

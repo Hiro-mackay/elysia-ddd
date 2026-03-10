@@ -8,12 +8,20 @@ import type { GetPostInput, PostOutput } from "../dto/postDto";
 import type { PostId } from "../../domain/types";
 import { toPostOutput } from "./toPostOutput";
 
+interface Dependencies {
+  readonly postRepository: IPostRepository;
+}
+
 export class GetPost {
-  constructor(private readonly postRepository: IPostRepository) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(input: GetPostInput): Promise<Result<PostOutput, AppError>> {
     return safeAsync(async () => {
-      const post = await this.postRepository.findById(make<PostId>(input.postId));
+      const post = await this.deps.postRepository.findById(make<PostId>(input.postId));
 
       if (!post) {
         return err(AppError.notFound("Post"));

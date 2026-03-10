@@ -14,12 +14,18 @@ import { Content } from "../../domain/valueObjects/Content";
 import { Post } from "../../domain/entities/Post";
 import { toPostOutput } from "./toPostOutput";
 
+interface Dependencies {
+  readonly postRepository: IPostRepository;
+  readonly idGenerator: IIdGenerator;
+  readonly dateProvider: IDateProvider;
+}
+
 export class CreatePost {
-  constructor(
-    private readonly postRepository: IPostRepository,
-    private readonly idGenerator: IIdGenerator,
-    private readonly dateProvider: IDateProvider,
-  ) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(
     input: CreatePostInput,
@@ -36,14 +42,14 @@ export class CreatePost {
       }
 
       const post = Post.create({
-        id: make<PostId>(this.idGenerator.generate()),
+        id: make<PostId>(this.deps.idGenerator.generate()),
         authorId: make<UserId>(input.authorId),
         title: titleResult.value,
         content: contentResult.value,
-        now: this.dateProvider.now(),
+        now: this.deps.dateProvider.now(),
       });
 
-      await this.postRepository.save(post);
+      await this.deps.postRepository.save(post);
 
       return ok(toPostOutput(post));
     });

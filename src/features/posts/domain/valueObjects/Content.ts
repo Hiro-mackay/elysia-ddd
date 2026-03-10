@@ -2,8 +2,8 @@ import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
 
-const MIN_LENGTH = 1;
-const MAX_LENGTH = 10000;
+export const CONTENT_MIN_LENGTH = 1;
+export const CONTENT_MAX_LENGTH = 10000;
 
 export class Content {
   readonly value: string;
@@ -14,14 +14,14 @@ export class Content {
 
   static create(value: string): Result<Content, AppError> {
     const trimmed = value.trim();
-    if (trimmed.length < MIN_LENGTH) {
+    if (trimmed.length < CONTENT_MIN_LENGTH) {
       return err(AppError.validation("Content is required"));
     }
 
-    if (trimmed.length > MAX_LENGTH) {
+    if (trimmed.length > CONTENT_MAX_LENGTH) {
       return err(
         AppError.validation(
-          `Content must be ${MAX_LENGTH} characters or less, got ${trimmed.length}`,
+          `Content must be ${CONTENT_MAX_LENGTH} characters or less, got ${trimmed.length}`,
         ),
       );
     }

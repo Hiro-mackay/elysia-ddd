@@ -21,21 +21,21 @@ export function createAuthModule(deps: AuthDeps) {
   const userRepo = new DrizzleUserRepository(deps.db);
   const passwordHasher = new BunPasswordHasher();
 
-  const registerUser = new RegisterUser(
-    userRepo,
+  const registerUser = new RegisterUser({
+    userRepository: userRepo,
     passwordHasher,
-    deps.tokenProvider,
-    deps.idGenerator,
-    deps.dateProvider,
-    deps.logger,
-  );
+    tokenProvider: deps.tokenProvider,
+    idGenerator: deps.idGenerator,
+    dateProvider: deps.dateProvider,
+    logger: deps.logger,
+  });
 
-  const loginUser = new LoginUser(
-    userRepo,
+  const loginUser = new LoginUser({
+    userRepository: userRepo,
     passwordHasher,
-    deps.tokenProvider,
-    deps.logger,
-  );
+    tokenProvider: deps.tokenProvider,
+    logger: deps.logger,
+  });
 
   return new Elysia({ name: "module/auth" })
     .decorate("registerUser", registerUser)

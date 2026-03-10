@@ -18,15 +18,15 @@ interface PostDeps {
 export function createPostModule(deps: PostDeps) {
   const postRepository = new DrizzlePostRepository(deps.db);
 
-  const createPost = new CreatePost(
+  const createPost = new CreatePost({
     postRepository,
-    deps.idGenerator,
-    deps.dateProvider,
-  );
-  const getPost = new GetPost(postRepository);
-  const listPosts = new ListPosts(postRepository);
-  const updatePost = new UpdatePost(postRepository, deps.dateProvider);
-  const deletePost = new DeletePost(postRepository);
+    idGenerator: deps.idGenerator,
+    dateProvider: deps.dateProvider,
+  });
+  const getPost = new GetPost({ postRepository });
+  const listPosts = new ListPosts({ postRepository });
+  const updatePost = new UpdatePost({ postRepository, dateProvider: deps.dateProvider });
+  const deletePost = new DeletePost({ postRepository });
 
   return new Elysia({ name: "module/posts" })
     .decorate("createPost", createPost)

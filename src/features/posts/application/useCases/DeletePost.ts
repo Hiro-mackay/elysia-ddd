@@ -8,12 +8,20 @@ import type { DeletePostInput } from "../dto/postDto";
 import type { PostId } from "../../domain/types";
 import type { UserId } from "../../../auth/domain/types";
 
+interface Dependencies {
+  readonly postRepository: IPostRepository;
+}
+
 export class DeletePost {
-  constructor(private readonly postRepository: IPostRepository) {}
+  private readonly deps: Dependencies;
+
+  constructor(deps: Dependencies) {
+    this.deps = deps;
+  }
 
   execute(input: DeletePostInput): Promise<Result<null, AppError>> {
     return safeAsync(async () => {
-      const post = await this.postRepository.findById(make<PostId>(input.postId));
+      const post = await this.deps.postRepository.findById(make<PostId>(input.postId));
 
       if (!post) {
         return err(AppError.notFound("Post"));
@@ -23,7 +31,7 @@ export class DeletePost {
         return err(AppError.forbidden("You can only delete your own posts"));
       }
 
-      await this.postRepository.delete(post.id);
+      await this.deps.postRepository.delete(post.id);
 
       return ok(null);
     });

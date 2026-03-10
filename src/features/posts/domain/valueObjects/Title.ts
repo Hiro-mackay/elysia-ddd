@@ -2,8 +2,8 @@ import { AppError } from "../../../../shared/kernel/appError";
 import type { Result } from "../../../../shared/kernel/result";
 import { ok, err } from "../../../../shared/kernel/result";
 
-const MIN_LENGTH = 1;
-const MAX_LENGTH = 100;
+export const TITLE_MIN_LENGTH = 1;
+export const TITLE_MAX_LENGTH = 100;
 
 export class Title {
   readonly value: string;
@@ -15,14 +15,14 @@ export class Title {
   static create(value: string): Result<Title, AppError> {
     const trimmed = value.trim();
 
-    if (trimmed.length < MIN_LENGTH) {
+    if (trimmed.length < TITLE_MIN_LENGTH) {
       return err(AppError.validation("Title is required"));
     }
 
-    if (trimmed.length > MAX_LENGTH) {
+    if (trimmed.length > TITLE_MAX_LENGTH) {
       return err(
         AppError.validation(
-          `Title must be ${MAX_LENGTH} characters or less, got ${trimmed.length}`,
+          `Title must be ${TITLE_MAX_LENGTH} characters or less, got ${trimmed.length}`,
         ),
       );
     }
